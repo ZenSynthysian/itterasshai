@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+node_modules/
+ui/dist/
+tests/fixtures/*
+!tests/fixtures/*.c
+!tests/fixtures/Makefile
+.gdb_history
+PLAN.md
+
+tests/e2e/artifacts/
+dev-notes/
+
+# Browser tests write every screenshot here; only the ones the docs use are published.
+docs/screenshots/**/*.png
+!docs/screenshots/chromium/m3-stopped.png
+!docs/screenshots/chromium/heapmap.png
+!docs/screenshots/chromium/ex-script.png
+!docs/screenshots/chromium/cfg-panel.png
+!docs/screenshots/chromium/vars-uses.png

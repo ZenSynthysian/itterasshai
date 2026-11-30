@@ -1,0 +1,27 @@
+[project]
+name = "itterasshai"
+version = "0.1.0"
+description = "A GUI for pwndbg: an in-GDB bridge plus a web UI"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+# websockets, jedi and pyflakes are also offered to GDB's Python (appended after its own paths),
+# so the bridge works with a pwndbg whose Python lacks them.
+dependencies = ["websockets>=14", "jedi>=0.19", "pyflakes>=3"]
+
+[project.scripts]
+itterasshai = "itterasshai.launcher.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["itterasshai"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit", "tests/integration"]
+markers = ["integration: needs gdb + pwndbg (slow)"]
